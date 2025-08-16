@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Trigger Carly Light</title>
+</head>
+<body>
+  <h1>Loading…</h1>
+  <script>
+    const webhookURL = "http://192.168.4.172:8123/api/webhook/carly_nfc";
+
+    fetch(webhookURL, { method: "POST" })
+      .then(() => {
+        document.body.innerHTML = "<h1>Light toggled!</h1>";
+      })
+      .catch((err) => {
+        document.body.innerHTML = "<h1>Error toggling light</h1><p>" + err + "</p>";
+      });
+  </script>
+</body>
+</html>
